@@ -60,12 +60,12 @@
 
     <el-table :data="userList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center"/>
-      <el-table-column label="序号" align="center" prop="id" width="60"/>
+      <el-table-column label="序号" align="center" prop="id" width="80" sortable/>
       <el-table-column label="用户名" align="center" prop="username"/>
       <el-table-column label="密码" align="center" prop="password"/>
       <el-table-column label="邮箱" align="center" prop="email"/>
       <el-table-column label="性别" align="center" prop="gender"/>
-      <el-table-column label="年龄" align="center" prop="age"/>
+      <el-table-column label="年龄" align="center" prop="age" sortable/>
       <el-table-column label="头像" align="center" prop="avatar" width="100">
         <template slot-scope="scope">
           <img :src="base_api+scope.row.avatar" :width="50" :height="50" alt="暂无图片"/>
@@ -74,6 +74,7 @@
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
+            v-if="scope.row.id!==1"
             size="mini"
             type="text"
             icon="el-icon-edit"
@@ -81,6 +82,7 @@
           >修改
           </el-button>
           <el-button
+            v-if="scope.row.id!==1"
             size="mini"
             type="text"
             icon="el-icon-delete"
@@ -268,12 +270,14 @@ export default {
               this.$message.success("修改成功")
               this.open = false;
               this.getList();
+              this.reset();
             });
           } else {
             addUser(this.form).then(response => {
               this.$message.success("新增成功")
               this.open = false;
               this.getList();
+              this.reset();
             });
           }
         }

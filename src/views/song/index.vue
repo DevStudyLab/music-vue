@@ -74,10 +74,10 @@
 
     <el-table :data="userList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center"/>
-      <el-table-column label="序号" align="center" prop="id" width="60"/>
+      <el-table-column label="序号" align="center" prop="id" width="80" sortable/>
       <el-table-column label="歌名" align="center" prop="name"/>
       <el-table-column label="歌手" align="center" prop="singer"/>
-      <el-table-column label="热度" align="center" prop="hot">
+      <el-table-column label="热度" align="center" prop="hot" sortable>
         <template slot-scope="scope">
           <el-tag v-if="scope.row.hot==='是'">热曲</el-tag>
           <el-tag type="success" v-if="scope.row.hot==='否'">一般</el-tag>
@@ -243,7 +243,7 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加用户";
+      this.title = "添加歌曲";
       this.form.hot = '否'
     },
     /** 修改热度 */
@@ -273,7 +273,7 @@ export default {
       }).then(response => {
         this.form = response.data.list[0];
         this.open = true;
-        this.title = "修改用户";
+        this.title = "修改歌曲";
       });
     },
     /** 提交按钮 */
@@ -285,12 +285,14 @@ export default {
               this.$message.success("修改成功")
               this.open = false;
               this.getList();
+              this.reset();
             });
           } else {
             addMusic(this.form).then(() => {
               this.$message.success("新增成功")
               this.open = false;
               this.getList();
+              this.reset();
             });
           }
         }
@@ -299,7 +301,7 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$confirm('是否确认删除用户编号为"' + ids + '"的数据项？').then(function () {
+      this.$confirm('是否确认删除编号为"' + ids + '"的数据项？').then(function () {
         return deleteMusics(ids);
       }).then(() => {
         this.getList();

@@ -75,6 +75,25 @@ export const constantRoutes = [
       meta: {title: '歌曲管理', icon: 'example'}
     }]
   },
+  {
+    path: '/music',
+    component: Layout,
+    children: [{
+      path: 'menu',
+      name: 'menu',
+      component: () => import('@/views/menu/index'),
+      meta: {title: '歌单管理', icon: 'form'}
+    }]
+  },
+  {
+    path: '/music',
+    component: Layout,
+    children: [{
+      path: 'menu/detail/:id',
+      name: 'detail',
+      component: () => import('@/views/menu/detail')
+    }]
+  },
 
   // 404 page must be placed at the end !!!
   {path: '*', redirect: '/404', hidden: true}
