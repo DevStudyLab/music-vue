@@ -62,7 +62,7 @@ export const constantRoutes = [
       path: 'user',
       name: 'user',
       component: () => import('@/views/user/index'),
-      meta: {title: '用户管理', icon: 'example'}
+      meta: {title: '用户管理', icon: 'user'}
     }]
   },
   {
@@ -72,7 +72,7 @@ export const constantRoutes = [
       path: 'song',
       name: 'song',
       component: () => import('@/views/song/index'),
-      meta: {title: '歌曲管理', icon: 'example'}
+      meta: {title: '歌曲管理', icon: 'song'}
     }]
   },
   {
@@ -82,7 +82,7 @@ export const constantRoutes = [
       path: 'menu',
       name: 'menu',
       component: () => import('@/views/menu/index'),
-      meta: {title: '歌单管理', icon: 'form'}
+      meta: {title: '歌单管理', icon: 'menu'}
     }]
   },
   {

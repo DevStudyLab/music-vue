@@ -2,9 +2,9 @@
   <div class="dashboard-container">
     <div class="dashboard-text">欢迎 {{ name }} 来到 音渊后台管理系统</div>
     <div class="line">
-      <WatchBox class="box" icon-name="eye" class-name="用户数量" :numbers="userNumber" path="user"/>
-      <WatchBox class="box" icon-name="eye" class-name="歌曲数量" :numbers="songNumber" path="song"/>
-      <WatchBox class="box" icon-name="eye" class-name="歌单数量" :numbers="menuNumber" path="menu"/>
+      <WatchBox class="box" icon-name="user" class-name="用户数量" :numbers="userNumber" path="user"/>
+      <WatchBox class="box" icon-name="song" class-name="歌曲数量" :numbers="songNumber" path="song"/>
+      <WatchBox class="box" icon-name="menu" class-name="歌单数量" :numbers="menuNumber" path="menu"/>
     </div>
     <div class="line">
       <div ref="chart" class="chart"></div>
