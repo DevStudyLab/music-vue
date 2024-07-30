@@ -75,7 +75,11 @@
     <el-table :data="userList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center"/>
       <el-table-column label="序号" align="center" prop="id" width="80" sortable/>
-      <el-table-column label="歌名" align="center" prop="name"/>
+      <el-table-column label="歌名" align="center" prop="name">
+        <template slot-scope="scope">
+          <el-link type="primary" @click="goto(base_api+scope.row.content)">{{ scope.row.name }}</el-link>
+        </template>
+      </el-table-column>
       <el-table-column label="歌手" align="center" prop="singer"/>
       <el-table-column label="热度" align="center" prop="hot" sortable>
         <template slot-scope="scope">
@@ -139,6 +143,19 @@
         <el-form-item label="歌手" prop="singer">
           <el-input v-model="form.singer" placeholder="请输入歌手"/>
         </el-form-item>
+        <el-form-item label="内容" prop="content">
+          <el-upload
+            class="upload-demo"
+            :action="uploadApi"
+            :limit="1"
+            :file-list="contentList"
+            :on-success="(res,file,fileList)=>handleUploadSuccess(res,file,fileList,'RESUME')"
+            :before-upload="(file)=>handleBeforeUpload(file,'RESUME')"
+            :on-remove="(file,fileList)=>handleRemove(file,fileList,'RESUME')">
+            <el-button size="small" type="primary">这里点击上传音乐</el-button>
+            <div slot="tip" class="el-upload-tip">请上传大小不超过 <b>1MB</b> 的 <b>mp3</b>音乐</div>
+          </el-upload>
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm">确 定</el-button>
@@ -155,6 +172,23 @@ const BASE_API = process.env.VUE_APP_BASE_API
 const UPLOAD_API = BASE_API + 'music/file/upload'
 export default {
   name: "User",
+  watch: {
+    // 监听resume构造resumeList
+    'form.content': {
+      handler(val) {
+        if (!val) {
+          this.contentList = []
+          return
+        }
+        const arr = val.toString().split("/")
+        const name = arr[1]
+        this.contentList = [{
+          name: name,
+          url: val
+        }]
+      }
+    }
+  },
   data() {
     return {
       base_api: BASE_API,
@@ -190,7 +224,8 @@ export default {
         name: [{required: true, message: '请输入歌名', trigger: 'blur'}],
         singer: [{required: true, message: '请输入歌手', trigger: 'blur'}],
       },
-      toggle: true
+      toggle: true,
+      contentList: []
     }
   },
   created() {
@@ -214,6 +249,7 @@ export default {
         name: null,
         singer: null
       };
+      this.contentList = []
       this.$nextTick(() => {
         this.$refs.form.resetFields()
         this.$refs.form.clearValidate()
@@ -315,27 +351,37 @@ export default {
       else {
         if (type === 'AVATAR') {
           this.form.avatar = res.data
+        } else {
+          this.form.content = res.data
         }
       }
     },
     handleBeforeUpload(file, type) {
-      console.log(file)
       const isLt10M = file.size / 1024 / 1024 < 10
       if (!isLt10M) {
         this.$message.error('上传头像图片大小不能超过 10MB!')
       }
       let isImage
+      let isDocument
       if (type === 'AVATAR') {
         isImage = file.type.startsWith('image')
         if (!isImage) {
           this.$message.error('上传图片格式!')
         }
+      } else {
+        console.log(file)
+        isDocument = file.type.includes('audio')
+        if (!isDocument) {
+          this.$message.error('上传文档格式!')
+        }
       }
-      return isImage && isLt10M
+      return (isImage || isDocument) && isLt10M
     },
     handleRemove(file, fileList, type) {
       if (type === 'AVATAR') {
         this.form.avatar = ''
+      } else {
+        this.form.content = ''
       }
     },
     handleSizeChange(val) {
@@ -348,6 +394,9 @@ export default {
       this.getList()
       console.log(`当前页: ${val}`);
     },
+    goto(url) {
+      window.location.href = url
+    }
   }
 }
 </script>
