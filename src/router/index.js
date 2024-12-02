@@ -94,6 +94,16 @@ export const constantRoutes = [
       component: () => import('@/views/menu/detail')
     }]
   },
+  {
+    path: '/comment',
+    component: Layout,
+    children: [{
+      path: 'comment',
+      name: 'comment',
+      component: () => import('@/views/comment/index'),
+      meta: {title: '评论管理', icon: 'comment'}
+    }]
+  },
 
   // 404 page must be placed at the end !!!
   {path: '*', redirect: '/404', hidden: true}
