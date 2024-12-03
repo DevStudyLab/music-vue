@@ -9,7 +9,6 @@
             </el-form-item>
             <el-form-item>
                 <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
-                <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
             </el-form-item>
         </el-form>
 
@@ -83,7 +82,7 @@ export default {
             songOptions: [],
             songMap: {},
             queryParams: {
-                songId: 1,
+                songId: undefined,
                 itId: 0
             }
         };
@@ -101,6 +100,10 @@ export default {
         }
     },
     created() {
+        const songId = this.$route.query.songId;
+        if (songId) {
+            this.queryParams.songId = parseInt(songId);
+        }
         this.getList();
         this.getSongList();
     },
@@ -138,13 +141,6 @@ export default {
         },
         handleQuery() {
             this.getList();
-        },
-        resetQuery() {
-            this.queryParams = {
-                songId: 1,
-                itId: 0
-            };
-            this.handleQuery();
         },
         handleSelectionChange(selection) {
             this.ids = selection.map(item => item.id);
@@ -203,7 +199,7 @@ export default {
             this.getSongList();
         },
         handleClear() {
-            this.queryParams.songId = 1;
+            this.queryParams.songId = undefined;
             this.handleQuery();
         }
     }

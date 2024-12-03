@@ -51,7 +51,7 @@ export const constantRoutes = [
       path: 'dashboard',
       name: 'Dashboard',
       component: () => import('@/views/dashboard/index'),
-      meta: {title: '仪表盘', icon: 'dashboard'}
+      meta: { title: '仪表盘', icon: 'dashboard' }
     }]
   },
 
@@ -62,7 +62,7 @@ export const constantRoutes = [
       path: 'user',
       name: 'user',
       component: () => import('@/views/user/index'),
-      meta: {title: '用户管理', icon: 'user'}
+      meta: { title: '用户管理', icon: 'user' }
     }]
   },
   {
@@ -72,7 +72,7 @@ export const constantRoutes = [
       path: 'song',
       name: 'song',
       component: () => import('@/views/song/index'),
-      meta: {title: '歌曲管理', icon: 'song'}
+      meta: { title: '歌曲管理', icon: 'song' }
     }]
   },
   {
@@ -82,7 +82,7 @@ export const constantRoutes = [
       path: 'menu',
       name: 'menu',
       component: () => import('@/views/menu/index'),
-      meta: {title: '歌单管理', icon: 'menu'}
+      meta: { title: '歌单管理', icon: 'menu' }
     }]
   },
   {
@@ -95,23 +95,22 @@ export const constantRoutes = [
     }]
   },
   {
-    path: '/comment',
+    path: '/music',
     component: Layout,
     children: [{
       path: 'comment',
       name: 'comment',
-      component: () => import('@/views/comment/index'),
-      meta: {title: '评论管理', icon: 'comment'}
+      component: () => import('@/views/comment/index')
     }]
   },
 
   // 404 page must be placed at the end !!!
-  {path: '*', redirect: '/404', hidden: true}
+  { path: '*', redirect: '/404', hidden: true }
 ]
 
 const createRouter = () => new Router({
   // mode: 'history', // require service support
-  scrollBehavior: () => ({y: 0}),
+  scrollBehavior: () => ({ y: 0 }),
   routes: constantRoutes
 })
 

@@ -2,20 +2,10 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="toggle" label-width="68px">
       <el-form-item label="歌名" prop="username">
-        <el-input
-          v-model="queryParams.name"
-          placeholder="请输入您要查询的歌名"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
+        <el-input v-model="queryParams.name" placeholder="请输入您要查询的歌名" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item label="歌手" prop="singer">
-        <el-input
-          v-model="queryParams.singer"
-          placeholder="请输入您要查询的歌手"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
+        <el-input v-model="queryParams.singer" placeholder="请输入您要查询的歌手" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item label="热度" prop="hot">
         <el-select v-model="queryParams.hot" placeholder="请选择热度">
@@ -31,127 +21,78 @@
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="el-icon-plus"
-          size="mini"
-          @click="handleAdd"
-        >新增
+        <el-button type="primary" plain icon="el-icon-plus" size="mini" @click="handleAdd">新增
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="el-icon-edit"
-          size="mini"
-          :disabled="single"
-          @click="handleUpdate"
-        >修改
+        <el-button type="success" plain icon="el-icon-edit" size="mini" :disabled="single" @click="handleUpdate">修改
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="el-icon-delete"
-          size="mini"
-          :disabled="multiple"
-          @click="handleDelete"
-        >删除
+        <el-button type="danger" plain icon="el-icon-delete" size="mini" :disabled="multiple" @click="handleDelete">删除
         </el-button>
       </el-col>
       <div class="right-toolbar">
-        <el-tooltip class="item" effect="dark" :content="toggle?'隐藏搜索':'显示搜索'" placement="top">
-          <el-button size="mini" circle icon="el-icon-search" @click="toggle=!toggle"/>
+        <el-tooltip class="item" effect="dark" :content="toggle ? '隐藏搜索' : '显示搜索'" placement="top">
+          <el-button size="mini" circle icon="el-icon-search" @click="toggle = !toggle" />
         </el-tooltip>
         <el-tooltip class="item" effect="dark" content="刷新" placement="top">
-          <el-button size="mini" circle icon="el-icon-refresh" @click="getList"/>
+          <el-button size="mini" circle icon="el-icon-refresh" @click="getList" />
         </el-tooltip>
       </div>
     </el-row>
 
     <el-table :data="userList" @selection-change="handleSelectionChange">
-      <el-table-column type="selection" width="55" align="center"/>
-      <el-table-column label="序号" align="center" prop="id" width="80" sortable/>
+      <el-table-column type="selection" width="55" align="center" />
+      <el-table-column label="序号" align="center" prop="id" width="80" sortable />
       <el-table-column label="歌名" align="center" prop="name">
         <template slot-scope="scope">
-          <el-link type="primary" @click="goto(base_api+scope.row.content)">{{ scope.row.name }}</el-link>
+          <el-link type="primary" @click="goto(base_api + scope.row.content)">{{ scope.row.name }}</el-link>
         </template>
       </el-table-column>
-      <el-table-column label="歌手" align="center" prop="singer"/>
+      <el-table-column label="歌手" align="center" prop="singer" />
       <el-table-column label="热度" align="center" prop="hot" sortable>
         <template slot-scope="scope">
-          <el-tag v-if="scope.row.hot==='是'">热曲</el-tag>
-          <el-tag type="success" v-if="scope.row.hot==='否'">一般</el-tag>
+          <el-tag v-if="scope.row.hot === '是'">热曲</el-tag>
+          <el-tag type="success" v-if="scope.row.hot === '否'">一般</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
-          <el-button
-            v-if="scope.row.hot==='否'"
-            size="mini"
-            type="text"
-            icon="el-icon-top"
-            @click="handleHot(scope.row)"
-          >上热度
+          <el-button v-if="scope.row.hot === '否'" size="mini" type="text" icon="el-icon-top"
+            @click="handleHot(scope.row)">上热度
           </el-button>
-          <el-button
-            v-else
-            size="mini"
-            type="text"
-            icon="el-icon-bottom"
-            @click="handleHot(scope.row)"
-          >下热度
+          <el-button v-else size="mini" type="text" icon="el-icon-bottom" @click="handleHot(scope.row)">下热度
           </el-button>
-          <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-edit"
-            @click="handleUpdate(scope.row)"
-          >修改
+          <el-button size="mini" type="text" icon="el-icon-edit" @click="handleUpdate(scope.row)">修改
           </el-button>
-          <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-delete"
-            @click="handleDelete(scope.row)"
-          >删除
+          <el-button size="mini" type="text" icon="el-icon-delete" @click="handleDelete(scope.row)">删除
           </el-button>
+          <el-button size="mini" type="text" icon="el-icon-chat-line-square"
+            @click="handleComment(scope.row)">评论</el-button>
         </template>
       </el-table-column>
     </el-table>
 
-    <el-pagination
-      background
-      @size-change="handleSizeChange"
-      @current-change="handleCurrentChange"
-      :current-page="queryParams.pageNum"
-      :page-sizes="[10, 20, 50, 100]"
-      :page-size="queryParams.pageSize"
-      layout="->,total, sizes, prev, pager, next, jumper"
-      :total="total">
+    <el-pagination background @size-change="handleSizeChange" @current-change="handleCurrentChange"
+      :current-page="queryParams.pageNum" :page-sizes="[10, 20, 50, 100]" :page-size="queryParams.pageSize"
+      layout="->,total, sizes, prev, pager, next, jumper" :total="total">
     </el-pagination>
 
     <!-- 添加或修改用户对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="歌名" prop="name">
-          <el-input v-model="form.name" placeholder="请输入歌名"/>
+          <el-input v-model="form.name" placeholder="请输入歌名" />
         </el-form-item>
         <el-form-item label="歌手" prop="singer">
-          <el-input v-model="form.singer" placeholder="请输入歌手"/>
+          <el-input v-model="form.singer" placeholder="请输入歌手" />
         </el-form-item>
         <el-form-item label="内容" prop="content">
-          <el-upload
-            class="upload-demo"
-            :action="uploadApi"
-            :limit="1"
-            :file-list="contentList"
-            :on-success="(res,file,fileList)=>handleUploadSuccess(res,file,fileList,'RESUME')"
-            :before-upload="(file)=>handleBeforeUpload(file,'RESUME')"
-            :on-remove="(file,fileList)=>handleRemove(file,fileList,'RESUME')">
+          <el-upload class="upload-demo" :action="uploadApi" :limit="1" :file-list="contentList"
+            :on-success="(res, file, fileList) => handleUploadSuccess(res, file, fileList, 'RESUME')"
+            :before-upload="(file) => handleBeforeUpload(file, 'RESUME')"
+            :on-remove="(file, fileList) => handleRemove(file, fileList, 'RESUME')">
             <el-button size="small" type="primary">这里点击上传音乐</el-button>
             <div slot="tip" class="el-upload-tip">请上传大小不超过 <b>1MB</b> 的 <b>mp3</b>音乐</div>
           </el-upload>
@@ -166,7 +107,7 @@
 </template>
 
 <script>
-import {addMusic, deleteMusics, getMusicList, updateMusic} from "@/api/song";
+import { addMusic, deleteMusics, getMusicList, updateMusic } from "@/api/song";
 
 const BASE_API = process.env.VUE_APP_BASE_API
 const UPLOAD_API = BASE_API + 'music/file/upload'
@@ -221,8 +162,8 @@ export default {
       form: {},
       // 表单校验
       rules: {
-        name: [{required: true, message: '请输入歌名', trigger: 'blur'}],
-        singer: [{required: true, message: '请输入歌手', trigger: 'blur'}],
+        name: [{ required: true, message: '请输入歌名', trigger: 'blur' }],
+        singer: [{ required: true, message: '请输入歌手', trigger: 'blur' }],
       },
       toggle: true,
       contentList: []
@@ -396,12 +337,19 @@ export default {
     },
     goto(url) {
       window.location.href = url
+    },
+    handleComment(row) {
+      this.$router.push({
+        path: '/music/comment',
+        query: {
+          songId: row.id
+        }
+      });
     }
   }
 }
 </script>
 <style scoped lang="scss">
-
 $size: 150px;
 $color: #DCDFE6;
 
@@ -427,5 +375,4 @@ $color: #DCDFE6;
 .right-toolbar {
   float: right;
 }
-
 </style>
